@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sơ đồ V3.2</title>
+<meta name="claude:search" content="Sơ đồ khối của quy trình làm phim V3.2 trong Roblox Studio: mười một bước nối tiếp qua khoá quay và cổng chốt, nhánh sửa ngược, quay final và làn sửa nhanh. Bấm vào từng khối để xem đầu vào, đầu ra, máy kiểm và số dòng nguồn. Nền tối, kiểu sơ đồ luồng công việc.">
+<style>
+/* VOICE: bản vẽ kỹ thuật gọn, mỗi khối truy ra dòng nguồn, tiếng Việt câu ngắn
+   IDEA: sơ đồ khối kiểu trang M2: dải ngang, mã vàng trên khối, hình thoi là cổng, chữ đỏ là quay về
+   PICTURE: SVG chuỗi 11 bước + 4 dải nhánh, bấm khối mở chi tiết ngay dưới
+   COLOUR/TYPE: nền tối cố định, nhấn cam #ff9a4d như M2, mã vàng #e8c35a; system-ui + mono
+   LAYOUT: khung A thanh thẻ đáy (điện thoại) / đầu (PC); sơ đồ rộng cuộn ngang */
+:root{color-scheme:dark;
+  --nen:#0f1216;--the:#171b21;--the2:#1d222a;--vien:#2a313b;--chu:#e8eaef;--mo:#98a1b0;
+  --nhan:#ff9a4d;--vang:#e8c35a;--xong:#5fd38d;--dang:#f2a65a;--loi:#ff8b8b;--chua:#6b7480;--xd:#7cc4ff;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-padding-top:120px}
+html,body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--nhan);outline-offset:2px}
+.dau{position:sticky;top:0;z-index:10;background:rgba(15,18,22,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--vien);
+  padding:10px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));padding-top:max(10px,env(safe-area-inset-top))}
+.dau h1{margin:0;font-size:clamp(18px,4.5vw,24px);line-height:1.2;font-weight:750;text-wrap:balance}
+.dau p{margin:2px 0 0;color:var(--mo);font-size:13px}
+main{max-width:1180px;margin:auto;padding:14px max(14px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+section{display:none}section.bat{display:block;animation:hien .18s ease}
+@keyframes hien{from{opacity:0;transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){section.bat{animation:none}}
+h2{font-size:20px;margin:6px 0 4px;line-height:1.25}
+h3{font-size:16px;margin:0 0 6px}
+p{margin:6px 0 10px;max-width:75ch}
+.mo{color:var(--mo);font-size:14px}
+.o{background:var(--the);border:1px solid var(--vien);border-radius:14px;padding:14px;margin-bottom:12px}
+.cachdoc{font-size:14px;color:var(--mo);margin:0 0 12px}
+.chugiai{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mo);margin:8px 0 12px}
+.chugiai i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:2px solid}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:12px}
+.kp{background:var(--the);border:1px solid var(--vien);border-top:3px solid var(--nhan);border-radius:14px;padding:12px}
+.kp .nh{font-size:13px;color:var(--mo)}
+.kp .so{font-size:clamp(22px,5vw,28px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.kp .doi{font-size:12px;color:var(--mo)}
+@media(max-width:560px){.kpi{grid-template-columns:1fr}.kp{display:flex;justify-content:space-between;align-items:center;gap:10px}.kp .so{text-align:right}}
+.ma{font-family:var(--mono);color:var(--vang);font-size:13px;margin-right:6px}
+code{font-family:var(--mono);font-size:13px;overflow-wrap:anywhere;color:#d9dee6}
+.ng{font-family:var(--mono);font-size:12px;color:var(--mo)}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 10px;mask-image:linear-gradient(to right,#000 90%,transparent);scroll-snap-type:x proximity}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--vien);background:var(--the);white-space:nowrap;scroll-snap-align:start}
+.seg button[aria-pressed=true]{border-color:var(--nhan);color:var(--nhan);background:var(--the2)}
+.cuon{overflow-x:auto}.vuot{font-size:12px;color:var(--mo);margin:4px 0 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--vien);vertical-align:top}
+thead th{color:var(--mo);font-weight:600;font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--vien)}
+  .stack td{display:flow-root;border:0;padding:3px 0 3px 8em;text-align:start}
+  .stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mo)}.stack td:empty{display:none}}
+/* sơ đồ khối */
+.sodo{display:block;width:1866px;height:auto;max-width:none}
+.sodo text{font:13px system-ui,"Segoe UI",sans-serif;fill:var(--chu)}
+.sodo .hang{font-weight:700;fill:var(--mo)}
+.sodo .dau2{font-weight:700;text-anchor:middle}.sodo .phu{fill:var(--mo);text-anchor:middle;font-size:12px}
+.sodo .mak{font:700 12px var(--mono);fill:var(--vang);text-anchor:middle}
+.sodo .so{font:12px var(--mono);fill:var(--mo);text-anchor:end}
+.sodo .nen{fill:none;stroke:var(--vien)}
+.sodo .k rect{fill:var(--the);stroke:var(--xd);stroke-width:2}
+.sodo .k.chinh{cursor:pointer}.sodo .k.chinh:hover rect,.sodo .k.chon rect{fill:#22303d}
+.sodo .k.chon rect{stroke:var(--nhan);stroke-width:3}
+.sodo .k.vao rect{stroke:var(--vang);stroke-dasharray:5 3}
+.sodo .k.quay rect{stroke:var(--xong);stroke-width:2.5}
+.sodo .k.hoi rect{stroke:var(--nhan);stroke-width:2.5;fill:#2a1a0e}
+.sodo .k.nhanh rect{stroke:#b8a1f5}
+.sodo .vong2 rect{fill:#1b1726;stroke:#b8a1f5;stroke-width:2}
+.sodo .k.phien rect{fill:none;stroke:var(--chua);stroke-dasharray:4 4}
+.sodo .mui{fill:none;stroke:var(--mo);stroke-width:1.5}
+.sodo .do{fill:none;stroke:var(--loi);stroke-width:1.6;stroke-dasharray:6 4}
+.sodo .chudo{fill:var(--loi);font-size:12px}
+.sodo .cong{fill:var(--nen);stroke:var(--xong);stroke-width:2}
+.sodo .may{fill:var(--xong)}
+.sodo .nho{fill:var(--mo);font-size:12px}
+.ct{border-left:3px solid var(--nhan)}
+.ct dl{display:grid;grid-template-columns:minmax(8em,11em) minmax(0,1fr);gap:6px 14px;margin:8px 0 0}
+.ct dt{color:var(--mo);font-size:14px}.ct dd{margin:0}
+@media(max-width:600px){.ct dl{grid-template-columns:1fr}.ct dt{margin-top:6px}}
+/* vòng một bước */
+.vong{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:0;padding:0;list-style:none;counter-reset:v}
+.vong li{background:var(--the2);border:1px solid var(--vien);border-radius:12px;padding:10px;counter-increment:v;font-size:14px}
+.vong li::before{content:counter(v);font:700 13px var(--mono);color:var(--vang);display:block}
+/* sơ đồ kỹ thuật */
+.kt{min-width:1080px}.kt th{border-top:3px solid var(--c,var(--vien));padding-top:8px}
+.kt td:first-child{white-space:nowrap}.kt td{font-size:13.5px}
+.chip{display:inline-block;font-size:12.5px;padding:1px 9px;border:1px solid var(--vien);border-radius:999px;color:var(--mo);white-space:nowrap}
+.chip.xanh{color:var(--xong);border-color:var(--xong)}.chip.cam{color:var(--nhan);border-color:var(--nhan)}
+ol.lech{padding-left:22px;margin:0}ol.lech li{margin:0 0 12px}
+.nguon li{margin-bottom:6px}
+ol.dong{list-style:none;padding:0;margin:0;counter-reset:d}
+ol.dong>li{position:relative;background:var(--the);border:1px solid var(--vien);border-radius:14px;padding:12px 14px 12px 54px;margin:0 0 24px;counter-increment:d}
+ol.dong>li::before{content:counter(d);position:absolute;left:14px;top:12px;width:28px;height:28px;border-radius:50%;border:2px solid #b8a1f5;color:#b8a1f5;font:700 14px var(--mono);display:grid;place-items:center}
+ol.dong>li:not(:last-child)::after{content:"";position:absolute;left:28px;bottom:-25px;height:24px;border-left:2px solid var(--mo)}
+ol.dong>li.lap{border:2px solid #b8a1f5;background:#1b1726}
+ol.vc{margin:8px 0;padding-left:22px}code span{white-space:nowrap}ol.dong{margin-bottom:96px!important}ol.vc li{margin-bottom:4px}
+.quay2{color:#b8a1f5;font-weight:700;margin:8px 0}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:15;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:rgba(18,21,27,.97);backdrop-filter:blur(10px);border-top:1px solid var(--vien);padding-bottom:env(safe-area-inset-bottom)}
+nav button{min-height:60px;border:0;background:none;color:var(--mo);font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav button[aria-current=page]{color:var(--nhan)}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){nav{position:sticky;top:var(--caodau,61px);bottom:auto;max-width:1180px;margin:0 auto;grid-auto-columns:auto;justify-content:center;gap:4px;border:1px solid var(--vien);border-top:0;border-radius:0 0 14px 14px;padding-bottom:0}
+  nav button{flex-direction:row;font-size:14px;padding:0 16px;min-height:48px;gap:8px}main{padding-top:24px;padding-bottom:40px}}
+</style>
+</head>
+<body>
+<header class="dau"><h1>V3.2: 11 bước một chuỗi, khoá quay chặn từng cổng</h1><p>Vẽ lại 08/12/2026 từ prompt V3.2, Beta 1 (B1.14–B1.17), khoa_quay.py, cong.py, skill phim-v32 · bản 1</p></header>
+<nav id="nav" aria-label="Các thẻ"></nav>
+<main>
+  <section id="tong-quan">
+    <p class="cachdoc">Cách đọc: trang này vẽ đúng cách V3.2 đang chạy (luật đang hiệu lực, máy thật chặn). Mỗi khối và mỗi cổng đều ghi dòng nguồn. Chỗ các nguồn nói khác nhau nằm ở thẻ “Chỗ lệch”.</p>
+    <div class="kpi" id="kpi"></div>
+    <div class="o"><h3>Chuỗi bước (một đường, không chạy song song)</h3>
+      <p><span class="ma">B0</span>→ <span class="ma">B1</span>→ <span class="ma">B2</span>→ <span class="ma">B5</span>→ <span class="ma">B6</span>→ <span class="ma">KM</span>→ <span class="ma">B3</span>→ <span class="ma">B7</span>→ <span class="ma">B4</span>→ <span class="ma">B8</span>→ quay final → <span class="ma">B9</span>→ giao</p>
+      <p class="ng">khoa_quay.py:22 · cong.py:10 · prompt L134, L480, L1867 · SKILL mục 4</p></div>
+    <div class="o"><h3>Vòng một bước (giống nhau cho mọi bước)</h3>
+      <ol class="vong" id="vong"></ol>
+      <p class="ng" style="margin-top:10px">UPDATE_BETA1 B1.16 ý 2 · SKILL mục 4 · khoa_quay.py:94-137, 263-362 · cong.py:52-89</p></div>
+    <div class="o"><h3>Nguồn và thứ bậc</h3>
+      <ul class="nguon mo" id="nguon"></ul></div>
+  </section>
+
+  <section id="so-do">
+    <h2>Sơ đồ khối</h2>
+    <p class="mo">Đọc từ trái sang phải. Bấm một khối bước để xem chi tiết ngay bên dưới.</p>
+    <div class="chugiai">
+      <span><i style="border-color:var(--xd)"></i>Bước (bấm được)</span>
+      <span><i style="border-color:var(--vang);border-style:dashed"></i>Đầu vào</span>
+      <span><i style="border-color:var(--xong);transform:rotate(45deg) scale(.8)"></i>Cổng: C chot xanh + K vao ĐƯỢC</span>
+      <span><i style="background:var(--xong);border-color:var(--xong);border-radius:50%"></i>Cổng tự chạy máy kiểm</span>
+      <span><i style="border-color:var(--loi);border-style:dashed"></i>Chữ đỏ: quay về đâu</span>
+      <span><i style="border-color:var(--nhan);background:#2a1a0e"></i>Hỏi bạn</span>
+      <span><i style="border-color:#b8a1f5"></i>Làn sửa nhanh</span>
+      <span><i style="border-color:var(--chua);border-style:dashed"></i>Chia phiên (không phải bước)</span>
+    </div>
+    <div class="cuon" id="khungsodo"></div>
+    <p class="vuot">Điện thoại: vuốt ngang để xem hết sơ đồ.</p>
+    <div class="o ct" id="chitiet" aria-live="polite"></div>
+  </section>
+
+  <section id="ky-thuat">
+    <h2>Sơ đồ kỹ thuật</h2>
+    <p class="mo">Mỗi bước một hàng. Phần chung (vào, đọc luật, nộp khoá, đối chiếu, bốc mã) giống nhau nên ghi ở thẻ Tổng quan; bảng này chỉ ghi phần khác nhau giữa các bước.</p>
+    <div class="cuon"><table class="kt" id="kt"></table></div>
+    <p class="vuot">Điện thoại: vuốt ngang. Nguồn cột: tool chung = SKILL mục 4; file cổng bắt = cong.py:11-23; máy cổng = cong.py:25-30; đọc kiem_&lt;b&gt;.json = cong.py:37-49, 75; soát = khoa_quay.py:27; số mã = BUOC_BAT_BUOC.json + bảng Beta B1.16 ý 7.</p>
+  </section>
+
+  <section id="sua-nhanh">
+    <h2>Làn sửa nhanh (B1.17)</h2>
+    <p class="mo"><b>Dùng khi:</b> sửa lỗi ở B6, KM, B7 (máy, động tác, mặt, tốc đi, chỗ đứng, tách shot), kể cả khi bạn báo lỗi sau final. Làn nhanh chỉ để xem kết quả nhanh: không thay đối chiếu, cổng chốt hay B8 chính thức.</p>
+    <ol class="dong">
+      <li><h3>Chuẩn bị, một lần mỗi tập</h3><p>Tạo <code>tools/v32/tap/&lt;tập&gt;.json</code> từ <code>_mau.json</code>, kiểm bằng <code>kiem_cfg.py</code>. Chép bản tập + place bằng <code>chep_tap.py</code> (dấu <code>.ban_chep</code>). Bật nền <code>may_chu_v32.py</code>. Cấm vá bản gốc đóng băng: băm lệch thì đỏ, dừng.</p><p class="ng">UPDATE B1.17 ý 2, 8 · chep_tap.py:1-17</p></li>
+      <li class="lap"><h3>Vòng nhanh: lặp tới khi hết lỗi</h3>
+        <ol class="vc" type="a">
+          <li>Sửa nguồn (dope, dữ liệu máy, diễn) trên bản chép.</li>
+          <li><code><span>vong_nhanh_v32.py</span> <span>--phim &lt;bản chép&gt;</span> <span>--cfg …</span> <span>--loai &lt;loại&gt;</span> <span>[--shot 58,60]</span> <span>[--t a-b]</span></code>: sinh lại phần đổi, in một lệnh Luau.</li>
+          <li><code>execute_luau</code> lệnh đó trên place chép: nạp nóng chỉ module đổi, chụp shot bẩn (3 ảnh mỗi shot đổi, 1 ảnh shot kề sát mép cắt, T1 mọi khung).</li>
+          <li><code><span>vong_nhanh_v32.py</span> <span>--bao &lt;vòng&gt;</span></code>: giờ máy ≤ 60 s, kiểm T1, ra lưới ảnh.</li>
+          <li>Xem lưới bằng agent <code>cham-ab</code> (không đưa ảnh vào phiên chính).</li>
+        </ol>
+        <p class="quay2">↺ Còn lỗi: quay lại bước a. Hết lỗi: sang bước 3.</p>
+        <div class="cuon"><table class="stack"><thead><tr><th>Loại (--loai)</th><th>Sửa gì</th><th>Shot bẩn</th></tr></thead><tbody>
+          <tr><td><code>may</code></td><td>máy quay</td><td>--shot + shot có dữ liệu máy đổi</td></tr>
+          <tr><td><code>anim</code>, <code>dong_tac</code>, <code>mat</code></td><td>động tác, mặt (anim chạy thêm sinh_b6.py)</td><td>cần --shot hoặc --t</td></tr>
+          <tr><td><code>toc_di</code>, <code>cho_dung</code></td><td>tốc đi, chỗ đứng</td><td>vòng hội tụ chon_may ↔ sinh_b6 tới khi đứng yên</td></tr>
+          <tr><td><code>tach_shot</code></td><td>tách, gộp shot</td><td>shot mới, đổi, mất ± 1</td></tr></tbody></table></div>
+        <p class="ng">UPDATE B1.17 ý 3–5, 8 · vong_nhanh_v32.py:1-14</p></li>
+      <li><h3>Áp vào tập thật</h3><p>Áp sửa từ bản chép vào tập thật, ghi các vòng bằng <code>--ghi_tap &lt;tập&gt;</code> (ra <code>logs/lan_nhanh.json</code>).</p><p class="ng">UPDATE B1.17 ý 6</p></li>
+      <li><h3>Chốt lại chuỗi cổng</h3><p>Đối chiếu một lần, rồi <code>C chot</code> lại <b>B6 → KM → B3 → B7 → B4 → B8</b> và B8 cả phim (kèm <code>b7/thu_doi_khoa.json</code> nếu dope đổi). Chốt lại B6 làm các cổng sau mất xanh, nên phải chốt cả chuỗi.</p><p class="ng">UPDATE B1.17 ý 6 · cong.py:80-82</p></li>
+      <li><h3>Nếu đã quay final: quay lại</h3><p>Ghi nguyên câu góp ý của bạn vào <code>logs/da_quay_final.json</code> mục <code>"mo_lai"</code>, rồi <code><span>quay_final.py</span> <span>--phim &lt;tập&gt;</span> <span>--shot 7,12</span></code>. Khoá chặn khi vòng nhanh cuối mới hơn lần chốt B6, B7, B8 (B8.903).</p><p class="ng">UPDATE B1.17 ý 6 · khoa_quay.py:391-406</p></li>
+      <li><h3>Chốt lại B9, giao</h3><p><code>ghep_b9.py</code>, <code>C chot B9</code>, rồi <code>K giao</code>. Giao bị chặn khi file final hoặc lần chốt B9 cũ hơn vòng nhanh cuối.</p><p class="ng">khoa_quay.py:365-388</p></li>
+    </ol>
+  </section>
+
+  <section id="tung-buoc">
+    <h2>Từng bước</h2>
+    <p class="mo">Chọn một bước. Luật đầy đủ của bước vẫn lấy từ <code>&lt;tập&gt;/logs/doc/&lt;B&gt;.md</code> do <code>khoa_quay doc</code> sinh ra.</p>
+    <div class="seg" id="chonbuoc" role="group" aria-label="Chọn bước"></div>
+    <div class="o ct" id="thebuoc"></div>
+  </section>
+
+  <section id="cho-lech">
+    <h2>Chỗ nguồn lệch</h2>
+    <p class="mo">Sơ đồ vẽ theo luật đang hiệu lực (Beta 1 thắng prompt; code là cái máy chặn thật). Các chỗ dưới đây cần sửa nguồn khi đóng gói skill.</p>
+    <div class="o"><ol class="lech" id="lech"></ol></div>
+  </section>
+</main>
+<script>
+{
+const THE=[
+  ['tong-quan','Tổng quan','M3 12l9-8 9 8M5 10v10h14V10'],
+  ['so-do','Sơ đồ khối','M3 6h6v5H3zM15 6h6v5h-6zM9 8.5h6M9 17h6v4H9zM12 11v6'],
+  ['ky-thuat','Kỹ thuật','M3 5h18v14H3zM3 10h18M9 5v14'],
+  ['sua-nhanh','Sửa nhanh','M20 12a8 8 0 1 1-3-6.2M20 4v5h-5'],
+  ['tung-buoc','Từng bước','M4 6h16M4 12h16M4 18h10'],
+  ['cho-lech','Chỗ lệch','M12 3l9 16H3zM12 10v4M12 17v.5']];
+const KPI=[['Bước có cổng','11','B0–B8, KM, B9; cộng quay final và giao'],['Mã bắt buộc','652','434 mã theo bước + 218 mã luật chung'],['Cổng tự chạy máy','4/11','B1, B5, B6, B7; bước khác đọc kiem_<b>.json'],['Chỗ nguồn lệch','11','ghi ở thẻ Chỗ lệch']];
+const VONG=[
+  ['<code>K vao &lt;B&gt;</code> in ĐƯỢC, <code>C vao &lt;B&gt;</code>, bấm giờ'],
+  ['<code>K doc &lt;B&gt;</code>, đọc hết logs/doc/&lt;B&gt;.md, nộp khoá'],
+  ['<code>K mau &lt;B&gt;</code> ra doi_chieu.md (toàn THIẾU) + viết ke_hoach.md'],
+  ['Làm theo luật, gọi tool chung, chạy máy kiểm bước, điền mã có bằng chứng'],
+  ['<code>K boc &lt;B&gt;</code>, agent Sonnet soát độc lập ghi soat.json'],
+  ['<code>C chot &lt;B&gt;</code> xanh. Đỏ: sửa tầng gây lỗi, tối đa 3 vòng'],
+  ['Hết giờ + timing_report, báo 1 dòng, sang bước sau']];
+const NGUON=[
+  ['Roblox_Story_Director_Prompt_V3_2_Ro.md','prompt V3.2 (1926 dòng); tự nhận Beta 1 thắng (L5, L1676)'],
+  ['cap_nhat_v32/beta1/UPDATE_BETA1.md','B1.14 thứ tự + đi đủ, B1.15 không chờ duyệt, B1.16 không làm theo trí nhớ, B1.17 làn sửa nhanh'],
+  ['cap_nhat_v32/beta1/BUOC_BAT_BUOC.json','615 mã bắt buộc (+37 mã Beta)'],
+  ['tools/v32/khoa_quay.py','khoá quay: mo, doc, mau, boc, vao, quay, giao'],
+  ['tools/kiem_kich_ban/cong.py','cổng thứ tự: vao, chot, xem; tối đa 3 vòng đỏ'],
+  ['.claude/skills/phim-v32/SKILL.md','skill điều phối (bản 1.0, 07/12)'],
+  ['tap_rua_xe_kb_moi_v32/','tập V3.2 thật đang chạy (B0–B5 xanh, B6 đang làm)']];
+// [mã, tên, dòng phụ, số mã, cổng chạy máy?, chi tiết]
+const B=[
+ ['B0','Chuẩn bị','luật, kho diễn',27,0,{viec:'Kiểm kết nối Studio, chọn 10 luật, lập kho năng lực diễn (động tác R6 đo được).',con:'—',vao:'<code>K mo</code> (băm bản cũ cùng bối cảnh); ý tưởng, độ dài, tốc độ giọng.',ra:'<code>b0/nang_luc_dien.md</code>, <code>b0/kho_dong_tac.json</code>',tool:'<code>tools/v32/kiem/kiem_b0.py</code>, <code>do_b0.luau</code>',cong:'đọc <code>b0/kiem_b0.json</code>',soat:'bốc 10 mã',hoi:'Không (DỪNG cũ L531 bị B1.15 đè).',ng:'prompt L502–531 · cong.py:12 · SKILL mục 4'}],
+ ['B1','Kịch bản','1A–1I, phân cảnh',106,1,{viec:'Từ lời đã khoá ra phân cảnh và bảng diễn theo câu.',con:'1A kinh thánh luật · 1B dàn vai + đường cảm xúc · 1C lời dẫn · 1C+ duyệt thoại, sub, từ đỏ · 1D phân cảnh theo câu · 1E diễn theo câu · 1F bóc tách · 1G tự chấm · 1H VFX · 1I kiểm kê đạo cụ',vao:'Một trong 3 lối (sau <code>K mo</code>): <b>Lối 1</b> đầu ra skill kịch bản V4.2 dải 1 → <code>v42_sang_v32.py --chi-kich-ban</code> (skill hiện dùng; ô <code>viet_tay</code> phiên tự viết). <b>Lối 2</b> tập V4.2 đã qua dải 2–3 → <code>v42_sang_v32.py</code> không cờ (thêm hồ sơ, cảm xúc, kho động tác, canh, phan_vai_day; 1D/1E điền sẵn). <b>Lối 3</b> không có tập V4.2: kịch bản bạn đưa. Cả 3 ra <code>b0/dau_vao/</code> + <code>b1/khoa_dau_vao.json</code>.',ra:'<code>b1/phan_canh.json</code>, <code>bang_duyet_thoai.json</code>, <code>the.json</code>, <code>kiem_ke.json</code>, <code>chot_truoc_dung.md</code>',tool:'<code>tools/v32/v42_sang_v32.py</code>, <code>cong.py chot B1</code>',cong:'chạy <code>kiem_b1.py</code> + <code>kiem_dien.py --buoc b1</code>',soat:'mọi mã',hoi:'Thiếu kịch bản thì dừng hỏi. DỪNG cũ ở 1C+ (L580), 1G (L656) bị B1.15 đè.',ng:'prompt L533–678 · SKILL mục 2 · cong.py:13, 26'}],
+ ['B2','Khối xám','mặt bằng, máy',16,0,{viec:'Dựng khối xám: hình phố, nhà, người xám, điểm đặt máy; đo mảng chồng.',con:'—',vao:'B1',ra:'<code>b2/khoi_xam.json</code>',tool:'<code>tools/v32/kiem/kiem_b2.py</code>',cong:'đọc <code>b2/kiem_b2.json</code>',soat:'bốc 10 mã',hoi:'Không (DỪNG cũ L694, L696 bị B1.15 đè).',ng:'prompt L680–696 · cong.py:14'}],
+ ['B5','Diễn viên','5F thử vai',57,1,{viec:'Rig R6, quần áo, mặt; thử vai là cửa của B5: đủ mọi cặp câu–vai trong 1E, mỗi cặp một ảnh riêng, chụp trước khi đặt máy.',con:'5A–5E dựng vai · 5F thử vai (cổng cứng)',vao:'1E, 1F, khối xám B2',ra:'<code>b5/thu_vai.md</code> + ảnh <code>b5/**/thu_vai*</code>',tool:'<code>tools/kiem_kich_ban/kiem_b5.py</code>',cong:'chạy <code>kiem_b5.py</code> (cổng cứng 5F)',soat:'mọi mã; ảnh chấm bằng agent cham-ab',hoi:'Không',ng:'prompt L851–975 · UPDATE B1.15 ý 4 · cong.py:15, 27'}],
+ ['B6','Layout, dope','6L, 6A, 6B',82,1,{viec:'Đặt chỗ đứng + máy cùng lúc, storyboard/ShotList, dope sheet theo giây.',con:'6L layout · 6A storyboard + ShotList · 6B dope sheet · shot khó: quá 2 vòng layout thì theo thang 4 bậc (L1066–1116)',vao:'Specs 5F, khối xám; cấu hình <code>tools/v32/tap/&lt;tập&gt;.json</code> (từ <code>_mau.json</code>, kiểm <code>kiem_cfg.py</code>)',ra:'<code>b6/dope_sheet.json</code>, <code>layout.json</code>, <code>shotlist.json</code>',tool:'<code>sinh_dien.py</code>, <code>chon_may.py</code>, <code>sinh_b6.py</code> (đoạn nối tiếp, làn nhanh); tập mới viết tay qua <code>execute_luau</code>',cong:'chạy <code>kiem_kich_ban.py</code> + <code>kiem_dien.py --buoc b6</code>, đọc thêm <code>b6/kiem_b6.json</code>',soat:'mọi mã; ảnh chấm bằng agent cham-ab',hoi:'Không (DỪNG cũ L390, L1057, L1286 bị B1.15 đè).',ng:'prompt L980–1286 · cong.py:16, 28'}],
+ ['KM','Kiểm máy','video nháp',11,0,{viec:'Quay nháp một lượt, bắt lỗi máy và diễn trên video.',con:'—',vao:'B6',ra:'<code>km/video_nhap.mp4</code>',tool:'<code>chup_shot.luau</code>, <code>may_chu_v32.py</code>, <code>luoi_v32.py</code>; quay nháp viết tay qua <code>execute_luau</code>',cong:'đọc <code>km/kiem_km.json</code>',soat:'bốc 10 mã',hoi:'Không',ng:'prompt L1288–1345 · UPDATE B1.14 ý 4 · cong.py:17'}],
+ ['B3','Thế giới','phong cách, nhà',69,0,{viec:'Phong cách, địa hình, nhà, đồ lấp, luật nhìn thấy; đo chồng 0 cặp.',con:'3a–3i',vao:'Layout đã chốt, kho asset',ra:'<code>b3/ket_qua_b3.md</code>',tool:'<code>kiem_b3.py</code>, <code>do_b3.luau</code>, <code>do_chong.luau</code>',cong:'đọc <code>b3/kiem_b3.json</code>',soat:'mọi mã',hoi:'Không (DỪNG cũ L820 bị B1.15 đè).',ng:'prompt L698–820 · cong.py:18'}],
+ ['B7','Script phim','DopeSheet, cue',18,1,{viec:'Module DopeSheet, dữ liệu ShotList, máy, cue; sửa gom tồn đọng từ B3 ở đầu bước.',con:'—',vao:'Dope sheet, layout; <code>ton_dong.md</code>',ra:'<code>b7/do_chay.json</code>',tool:'khuôn B7 trong prompt (đọc qua <code>K doc B7</code>)',cong:'chạy <code>kiem_dien.py --buoc b7</code>, đọc thêm <code>b7/kiem_b7.json</code>',soat:'bốc 10 mã',hoi:'Không',ng:'prompt L1347–1376, L486 · cong.py:19, 29'}],
+ ['B4','Ánh sáng','preset, Exposure',19,0,{viec:'Preset ánh sáng A/B/C, đêm, DoF, trời; dò Exposure.',con:'—',vao:'Camera đã chốt',ra:'<code>b4/ket_qua_b4.md</code>',tool:'<code>kiem_b4.py</code>, <code>do_anh_sang.luau</code>',cong:'đọc <code>b4/kiem_b4.json</code>',soat:'bốc 10 mã',hoi:'Không',ng:'prompt L822–849 · cong.py:20'}],
+ ['B8','Kiểm + Play','bảng Rô, xuất',19,0,{viec:'Bảng kiểm Rô, kiểm liên tục, xuất script/shots/captions.',con:'—',vao:'B7',ra:'<code>b8/ket_qua_b8.md</code>',tool:'<code>kiem_b8.py</code>, <code>tua_nguoc.luau</code>',cong:'đọc <code>b8/kiem_b8.json</code>',soat:'bốc 10 mã',hoi:'Không; sau B8 chạy <code>K quay</code>',ng:'prompt L1377–1406 · cong.py:21'}],
+ ['Quay','Quay final','1 lần, khoá',0,0,{viec:'<code>K quay</code> thoát 0 mới được quay; final chỉ cấp một lần.',con:'—',vao:'B8 xanh; Studio mở đúng place của tập',ra:'<code>logs/da_quay_final.json</code>',tool:'<code>tools/v32/quay/quay_final.py --phim &lt;tập&gt;</code>',cong:'khoa_quay.py:391-406',soat:'—',hoi:'Cần Studio mở đúng place. Quay final lần hai (sau làn sửa nhanh) phải có nguyên câu góp ý của bạn trong <code>mo_lai</code>.',ng:'UPDATE B1.14 ý 11 · SKILL mục 5'}],
+ ['B9','Hậu kỳ','giọng, phụ đề',10,0,{viec:'Ghép giọng (<code>b0/dau_vao/ca_bai.mp3</code>), phụ đề; đi đủ vòng một bước.',con:'—',vao:'Phim quay final',ra:'<code>b9/phim_final_b9.mp4</code>',tool:'<code>tools/v32/quay/ghep_b9.py --tap &lt;tập&gt;</code>',cong:'đọc <code>b9/kiem_b9.json</code>',soat:'bốc 10 mã',hoi:'Không',ng:'prompt L1408–1423 · SKILL mục 5 · cong.py:22'}],
+ ['Giao','Giao phim','tu_chon, loi_nhe',0,0,{viec:'<code>K giao</code> chặn khi cổng B9 chưa xanh hoặc làn nhanh chưa chốt lại. Giao kèm <code>tu_chon.md</code>, <code>loi_nhe.md</code>, <code>ton_dong.md</code>.',con:'—',vao:'B9 xanh',ra:'phim + 3 file ghi',tool:'<code>K giao</code>',cong:'khoa_quay.py:365-388',soat:'—',hoi:'Chữ “đạt” cả tập vẫn chờ bạn xem (B1.15 ý 7).',ng:'UPDATE B1.15 ý 1, 7'}]];
+const LECH=[
+ ['B6a, B6b, “KM+B3”, “B4+B8+B9” không có trong prompt, Beta 1, code hay skill. Đó là cách tập Rửa xe chia phiên con; sơ đồ vẽ ở dải D, mờ.','HANDOFF_V32_rua_xe.md:58-79 · tap_rua_xe_kb_moi_v32/timing.jsonl'],
+ ['Cổng chỉ tự chạy máy cho B1, B5, B6, B7. B0, B2, KM, B3, B4, B8, B9 chỉ đọc kiem_&lt;b&gt;.json do phiên tự chạy kiem_b*.py, trong khi Beta 1 nhắc kiem_b3.py, kiem_b8.py như cổng chính.','cong.py:25-30, 75 · UPDATE L346, L352'],
+ ['Docstring cổng ghi “hết 3 vòng: thoát 3”, code thoát 3 ở vòng đỏ thứ 4. Vòng đỏ lặp y hệt (cùng băm, cùng lỗi) không tính.','cong.py:5, 85-89'],
+ ['Prompt vẫn có Bước S chỉnh ở SYNC, nhưng đầu prompt ghi SYNC bỏ hẳn. Sơ đồ không vẽ Bước S.','prompt L7, L393–415'],
+ ['Prompt ghi “đúng thứ tự số 0→9, chờ tôi nói go”; thứ tự cổng khác và B1.15 bỏ chờ duyệt.','prompt L31 · UPDATE B1.15'],
+ ['Mốc ảnh ID ghi 2, 3 hoặc 7 mốc; ngưỡng mặt ≥80% ở bảng B6 nhưng ≥90/95% ở thang shot khó.','prompt L1049, L1162, L1193, L1279, L1082–1083'],
+ ['Timebox sửa shot ghi 2 vòng ở layout nhưng 3 vòng ở cổng và mục sửa.','prompt L1066, L488, L1386'],
+ ['Cờ <code>kho</code> (shot khó) ghi trong layout.json ở B6_layout_shot.md, nhưng trong dope_sheet.json ở Beta 1.','quy_trinh_v4_lauren/B6_layout_shot.md:169-190 · UPDATE B1.14 ý 7–8'],
+ ['v42_sang_v32.py nói không sinh chot_truoc_dung.md vì người dùng chốt, nhưng cổng B1 bắt file này và B1.15 bỏ chờ duyệt.','v42_sang_v32.py:1-20 · cong.py:13'],
+ ['Mã luật chung KT, CS, LT, NV không được định nghĩa trong prompt, chỉ có trong BUOC_BAT_BUOC.json.','prompt L1886 · BUOC_BAT_BUOC.json'],
+ ['<code>mo_lai</code> (mở lại quay final): máy chỉ kiểm có giá trị, không kiểm là nguyên câu người dùng.','khoa_quay.py:400 · UPDATE L249']];
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#nav').innerHTML=THE.map(([id,nh,d])=>`<button data-s="${id}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${esc(nh)}</button>`).join('');
+$('#kpi').innerHTML=KPI.map(([n,s,d])=>`<div class="kp"><div><div class="nh">${esc(n)}</div><div class="doi">${esc(d)}</div></div><div class="so">${esc(s)}</div></div>`).join('');
+$('#vong').innerHTML=VONG.map(v=>`<li>${v[0]}</li>`).join('');
+$('#nguon').innerHTML=NGUON.map(([f,m])=>`<li><code>${esc(f)}</code>: ${esc(m)}</li>`).join('')+'<li>Thứ bậc khi lệch: Beta 1 (B1.14–B1.17) thắng prompt; khoá và cổng trong code là cái chặn thật.</li>';
+
+/* ---- SVG sơ đồ khối ---- */
+const W=112,H=74,BU=142,X0=20,YM=282;
+const x=i=>X0+i*BU, cx=i=>x(i)+W/2;
+function khoi(xx,y,lop,dong,ma,so,i){
+  const t=dong.map((d,j)=>`<text class="${j?'phu':'dau2'}" x="${xx+W/2}" y="${y+(ma?34:28)+j*17}">${esc(d)}</text>`).join('');
+  const m=ma?`<text class="mak" x="${xx+W/2}" y="${y+15}">${esc(ma)}</text>`:'';
+  const s=so?`<text class="so" x="${xx+W-6}" y="${y+H-6}">${so} mã</text>`:'';
+  const a=i!=null?` data-i="${i}" tabindex="0" role="button" aria-label="Bước ${esc(B[i][0])}: ${esc(B[i][1])}"`:'';
+  return `<g class="k ${lop}"${a}><rect x="${xx}" y="${y}" width="${W}" height="${H}" rx="6"/>${m}${t}${s}</g>`}
+function hop(xx,y,w,h,lop,dong){return `<g class="k ${lop}"><rect x="${xx}" y="${y}" width="${w}" height="${h}" rx="6"/>${dong.map((d,j)=>`<text class="${j?'phu':'dau2'}" x="${xx+w/2}" y="${y+22+j*17}">${esc(d)}</text>`).join('')}</g>`}
+const mui=(d,l='mui')=>`<path class="${l}" d="${d}" marker-end="url(#${l==='do'?'md':'m'})"/>`;
+let s=`<svg class="sodo" viewBox="0 0 1866 846" role="img" aria-label="Sơ đồ khối V3.2: 3 lối đầu vào, 11 bước nối tiếp qua cổng, nhánh sửa ngược, làn sửa nhanh có vòng lặp và cách chia phiên">
+<defs><marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#98a1b0"/></marker>
+<marker id="md" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#ff8b8b"/></marker>
+<marker id="mt" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b8a1f5"/></marker></defs>`;
+// dải A: 3 lối đầu vào
+s+=`<rect class="nen" x="4" y="4" width="1858" height="236" rx="8"/><text class="hang" x="16" y="26">A. Đầu vào: chọn 1 trong 3 lối</text>`;
+const L1=36,L2=104,L3=172;
+s+=hop(16,L1,262,56,'vao',['Lối 1 · đầu ra skill kịch bản','V4.2 dải 1 (tự sinh / có sẵn)'])+hop(302,L1,262,56,'vao',['lời khoá, kinh thánh, giọng','truyen.json, phiếu đầu vào'])+hop(588,L1,220,56,'vao',['v42_sang_v32.py','--chi-kich-ban']);
+s+=hop(16,L2,262,56,'vao',['Lối 2 · tập V4.2 đã qua dải 2–3','dải 4 (layout, dope) không chuyển'])+hop(302,L2,262,56,'vao',['+ hồ sơ, cảm xúc, kho động tác','+ canh, phan_vai_day'])+hop(588,L2,220,56,'vao',['v42_sang_v32.py','không cờ']);
+s+=hop(16,L3,262,48,'vao',['Lối 3 · không có tập V4.2'])+hop(302,L3,262,48,'vao',['kịch bản bạn đưa','thiếu thì dừng hỏi']);
+s+=`<text class="nho" x="147" y="${L1+66}" text-anchor="middle" style="fill:#f5c46b;font-weight:700">— hoặc —</text><text class="nho" x="147" y="${L2+66}" text-anchor="middle" style="fill:#f5c46b;font-weight:700">— hoặc —</text>`;
+[L1+28,L2+28].forEach(y=>{s+=mui(`M278 ${y}H300`)+mui(`M564 ${y}H586`)+mui(`M808 ${y}H830`)});s+=mui(`M278 ${L3+24}H300`);
+s+=hop(832,L1+20,250,100,'',['b0/dau_vao/ (chép y nguyên)','b1/khoa_dau_vao.json (sha256)','b1/phan_canh, the, kiem_ke,','bang_duyet_thoai']);
+s+=`<path class="mui" d="M957 156V228H${cx(0)}"/><path class="mui" d="M433 220V228"/>`+mui(`M${cx(0)} 228V${YM+4}`)+mui(`M${cx(1)} 228V${YM+4}`);
+s+=hop(1110,L1,250,56,'vao',['K mo chạy trước tool','băm bản cũ, ghi giờ mở']);
+s+=`<text class="nho" x="1110" y="${L2+14}">Lối 1 (skill hiện dùng): ô chỗ đứng, nhìn, ý diễn, mặt, dáng, tuổi để trống</text>`;
+s+=`<text class="nho" x="1110" y="${L2+32}">(viet_tay), phiên tự viết ở B1 theo luật đọc ở K doc B1.</text>`;
+s+=`<text class="nho" x="1110" y="${L2+50}">Lối 2: 1D/1E, mặt theo câu, dàn vai điền sẵn; chép kho động tác vào b0.</text>`;
+s+=`<text class="nho" x="1110" y="${L2+68}">Cả 3 lối: cấm ghi vào tập V4.2; layout, dope V3.2 tự làm ở B6.</text>`;
+s+=`<text class="ng nho" x="1110" y="${L2+90}">v42_sang_v32.py:1-25 · SKILL mục 1–2</text>`;
+// dải chính
+s+=`<rect class="nen" x="4" y="252" width="1858" height="128" rx="8"/><text class="hang" x="${x(3)}" y="272">Chuỗi bước (khoá quay), bấm khối để xem chi tiết</text>`;
+B.forEach((b,i)=>{const lop=b[0]==='Quay'?'quay chinh':b[0]==='Giao'?'quay chinh':'chinh';
+  s+=khoi(x(i),YM+6,lop,[b[1],b[2]],b[0]==='Quay'||b[0]==='Giao'?'':b[0],b[3],i);
+  if(b[4]) s+=`<circle class="may" cx="${x(i)+10}" cy="${YM+16}" r="5"><title>Cổng tự chạy máy kiểm</title></circle>`;
+  if(i<B.length-1){const a=x(i)+W,c=a+(BU-W)/2,y=YM+6+H/2;
+    s+=mui(`M${a} ${y}H${x(i+1)-2}`)+`<path class="cong" d="M${c} ${y-7}L${c+7} ${y}L${c} ${y+7}L${c-7} ${y}Z"><title>${i===9?'K quay thoát 0':i===11?'K giao: cổng B9 xanh + làn nhanh đã chốt lại':'C chot xanh + K vao ĐƯỢC'}</title></path>`}});
+s+=`<text class="nho" x="${x(9)+W-6}" y="${YM+H+22}">K quay</text><text class="nho" x="${x(11)+W-6}" y="${YM+H+22}">K giao</text>`;
+// dải B: sửa ngược
+const YB=396;
+s+=`<rect class="nen" x="4" y="${YB}" width="1858" height="140" rx="8"/><text class="hang" x="16" y="${YB+22}">B. Cổng đỏ và sửa ngược</text>`;
+s+=hop(16,YB+34,420,92,'hoi',['Cổng đỏ: sửa tại tầng gây lỗi','tối đa 3 vòng đỏ; vòng thứ 4 thì dừng hỏi bạn','sửa bước trước: mọi bước sau mất xanh, chốt lại','cong.py:80-89 · prompt L483, L488']);
+s+=hop(x(6),YB+34,W,74,'',['ton_dong.md','lỗi b1 b2 b5 b6']);
+s+=hop(x(7),YB+34,W,74,'',['Sửa gom','đầu B7']);
+s+=mui(`M${cx(6)} ${YM+6+H}V${YB+32}`,'do')+mui(`M${x(6)+W} ${YB+71}H${x(7)-2}`)+mui(`M${cx(7)} ${YB+32}V${YM+H+8}`);
+s+=mui(`M${cx(7)} ${YB+108}V${YB+128}H${cx(4)}V${YM+H+8}`,'do')+mui(`M${cx(5)} ${YB+128}V${YM+H+8}`,'do');
+s+=`<text class="chudo" x="${cx(5)+8}" y="${YB+122}">chốt lại B6 và KM</text><text class="chudo" x="${cx(6)+6}" y="${YB+26}">từ B3 trở đi</text>`;
+s+=`<text class="nho" x="${x(8)}" y="${YB+52}">Từ B3 không sửa b1, b2, b5, b6: ghi ton_dong.md, sửa gom ở đầu B7 (prompt L486).</text>`;
+s+=`<text class="nho" x="${x(8)}" y="${YB+72}">Shot khó ở B6: quá 2 vòng layout thì theo thang 4 bậc (L1066–1116).</text>`;
+s+=`<text class="nho" x="${x(8)}" y="${YB+92}">Lỗi trả đúng tầng: diễn, máy → KM · bối cảnh → B3 · sáng → B4 (L1698).</text>`;
+s+=`<text class="nho" x="${x(8)}" y="${YB+112}">Lỗi nặng thử 3 cách chưa hết → khung dự phòng → vẫn nặng thì dừng hỏi bạn (L1863).</text>`;
+// dải C: làn sửa nhanh, đi trái sang phải, vòng lặp rõ
+const YC=552,Y2=YC+50;
+s+=`<rect class="nen" x="4" y="${YC}" width="1858" height="170" rx="8"/><text class="hang" x="16" y="${YC+22}">C. Làn sửa nhanh (B1.17) · từng bước ở thẻ “Sửa nhanh”</text>`;
+s+=khoi(x(0),Y2,'hoi',['Có lỗi cần sửa','ở B6, KM, B7','hoặc sau final'],'',0)+khoi(x(1),Y2,'nhanh',['Bản chép','chep_tap.py','.ban_chep'],'',0);
+const vx=x(2),vw=x(4)+W-x(2),mw=78,mg=(vw-24-4*mw)/3;
+s+=`<g class="k vong2"><rect x="${vx}" y="${Y2-14}" width="${vw}" height="${H+28}" rx="10"/></g><text class="nho" x="${vx+12}" y="${Y2+2}" style="fill:#b8a1f5;font-weight:700">VÒNG NHANH: lặp tới hết lỗi rồi đi tiếp</text>`;
+const MN=[['Sửa nguồn','trên bản chép'],['vong_nhanh','--loai …'],['execute_luau','chụp shot bẩn'],['--bao','≤ 60 s, lưới']];
+MN.forEach((d,j)=>{const mx=vx+12+j*(mw+mg);s+=hop(mx,Y2+10,mw,46,'nhanh',d);if(j) s+=mui(`M${mx-mg} ${Y2+33}H${mx-2}`)});
+const m0=vx+12+mw/2,m3=vx+12+3*(mw+mg)+mw/2;
+s+=`<path d="M${m3} ${Y2+56}V${Y2+70}H${m0}V${Y2+58}" fill="none" stroke="#b8a1f5" stroke-width="2.6" marker-end="url(#mt)"/><text class="nho" x="${vx+vw/2-58}" y="${Y2+84}" style="fill:#b8a1f5">↺ còn lỗi: vòng nữa</text>`;
+s+=mui(`M${x(0)+W} ${Y2+37}H${x(1)-2}`)+mui(`M${x(1)+W} ${Y2+37}H${vx-2}`)+mui(`M${vx+vw} ${Y2+37}H${x(5)-2}`);
+s+=khoi(x(5),Y2,'nhanh',['Áp vào tập thật','--ghi_tap','lan_nhanh.json'],'',0)+khoi(x(6),Y2,'nhanh',['Chốt lại chuỗi','B6 → KM → B3','B7 → B4 → B8'],'',0)+khoi(x(7),Y2,'nhanh',['Quay lại final','nếu đã quay:','mo_lai = câu bạn'],'',0)+khoi(x(8),Y2,'nhanh',['Chốt lại B9','rồi K giao'],'',0);
+[5,6,7].forEach(i=>{s+=mui(`M${x(i)+W} ${Y2+37}H${x(i+1)-2}`)});
+s+=`<text class="nho" x="${x(9)}" y="${Y2+6}">Khoá chặn quay final khi vòng nhanh cuối mới hơn lần chốt B6, B7, B8 (B8.903).</text>`;
+s+=`<text class="nho" x="${x(9)}" y="${Y2+26}">K giao chặn khi file final hoặc lần chốt B9 cũ hơn vòng cuối.</text>`;
+s+=`<text class="nho" x="${x(9)}" y="${Y2+46}">Làn nhanh chỉ để xem nhanh: không thay đối chiếu, cổng chốt, B8 chính thức.</text>`;
+s+=`<text class="ng nho" x="${x(9)}" y="${Y2+68}">UPDATE L359–375 · vong_nhanh_v32.py:1-14 · khoa_quay.py:365-406</text>`;
+// dải D: chia phiên
+const YD=738;
+s+=`<rect class="nen" x="4" y="${YD}" width="1858" height="100" rx="8"/><text class="hang" x="16" y="${YD+22}">D. Cách chia phiên ở tập Rửa xe (không phải bước của quy trình)</text>`;
+const PH=[[0,3,'Một phiên: B0 → B5'],[4,4,'B6a ảnh · B6b chốt'],[5,6,'KM + B3'],[7,7,'B7'],[8,11,'B4 + B8 + quay + B9']];
+PH.forEach(([a,b,t])=>{const xx=x(a),w=x(b)+W-xx;s+=`<g class="k phien"><rect x="${xx}" y="${YD+34}" width="${w}" height="48" rx="6"/><text class="phu" x="${xx+w/2}" y="${YD+63}">${esc(t)}</text></g>`});
+s+='</svg>';
+$('#khungsodo').innerHTML=s;
+
+/* ---- chi tiết bước ---- */
+function nd(i){const b=B[i],d=b[5];
+  return `<h3>${b[0]==='Quay'||b[0]==='Giao'?'':`<span class="ma">${esc(b[0])}</span>`}${esc(b[1])} ${b[3]?`<span class="chip">${b[3]} mã</span>`:''} ${b[4]?'<span class="chip xanh">cổng tự chạy máy</span>':''}</h3>
+  <p>${d.viec}</p><dl>
+  <dt>Mục con</dt><dd>${d.con}</dd><dt>Đầu vào</dt><dd>${d.vao}</dd><dt>Đầu ra cổng bắt</dt><dd>${d.ra}</dd>
+  <dt>Tool chung</dt><dd>${d.tool}</dd><dt>Cổng chốt</dt><dd>${d.cong}</dd><dt>Soát độc lập</dt><dd>${d.soat}</dd>
+  <dt>Hỏi bạn</dt><dd>${d.hoi}</dd><dt>Nguồn</dt><dd class="ng">${d.ng}</dd></dl>`}
+let chon=1;
+function chonKhoi(i){chon=i;document.querySelectorAll('.sodo .k.chinh').forEach(g=>g.classList.toggle('chon',+g.dataset.i===i));$('#chitiet').innerHTML=nd(i);veChon()}
+$('#khungsodo').addEventListener('click',e=>{const g=e.target.closest('.k.chinh');if(g)chonKhoi(+g.dataset.i)});
+$('#khungsodo').addEventListener('keydown',e=>{const g=e.target.closest('.k.chinh');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();chonKhoi(+g.dataset.i)}});
+function veChon(){$('#chonbuoc').innerHTML=B.map((b,i)=>`<button data-i="${i}" aria-pressed="${i===chon}">${b[0]==='Quay'||b[0]==='Giao'?esc(b[1]):esc(b[0])}</button>`).join('');$('#thebuoc').innerHTML=nd(chon)}
+$('#chonbuoc').onclick=e=>{const b=e.target.closest('button');if(b)chonKhoi(+b.dataset.i)};
+chonKhoi(1);
+
+/* ---- sơ đồ kỹ thuật ---- */
+const COT=[['Bước',''],['Làm (tool chung)','#8fb3c6'],['Đầu ra cổng bắt','#e8c35a'],['Cổng chốt','#5fd38d'],['Soát độc lập','#7cc4ff'],['Hỏi bạn','#ff9a4d'],['Mã','']];
+$('#kt').innerHTML=`<thead><tr>${COT.map(([c,m])=>`<th style="--c:${m||'var(--vien)'}">${esc(c)}</th>`).join('')}</tr></thead><tbody>${B.map(b=>{const d=b[5];return `<tr><td><span class="ma">${esc(b[0])}</span>${esc(b[1])}</td><td>${d.tool}</td><td>${d.ra}</td><td>${b[4]?'<span class="chip xanh">máy</span> ':''}${d.cong}</td><td>${d.soat}</td><td>${d.hoi}</td><td>${b[3]||'—'}</td></tr>`}).join('')}</tbody>`;
+
+/* ---- chỗ lệch ---- */
+$('#lech').innerHTML=LECH.map(([t,n])=>`<li>${t}<br><span class="ng">${n}</span></li>`).join('');
+
+const ids=THE.map(t=>t[0]);
+function mo(id){if(!ids.includes(id))id=ids[0];
+  document.querySelectorAll('main>section').forEach(x=>x.classList.toggle('bat',x.id===id));
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.s===id?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));}
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.s;scrollTo(0,0)}};
+addEventListener('hashchange',()=>mo(location.hash.slice(1)));mo(location.hash.slice(1));
+const daur=new ResizeObserver(()=>document.documentElement.style.setProperty('--caodau',$('.dau').offsetHeight+'px'));daur.observe($('.dau'));
+}
+</script>
+</body>
+</html>

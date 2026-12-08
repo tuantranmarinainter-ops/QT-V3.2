@@ -1,0 +1,102 @@
+{
+  "ghi_chu": "MẪU cấu hình làn sửa nhanh V3.2 (B1.17). Chép thành tools/v32/tap/<tập>.json, thay <…>, xoá khoá không dùng. Khoá ghi_chu_* là chú thích (tool bỏ qua). Đường dẫn tính từ gốc tập (--phim). Kiểm: python -I -X utf8 tools/v32/kiem_cfg.py --cfg <cfg> --phim <bản chép> --place <place>. Chép bản: tools/v32/chep_tap.py.",
+  "ten": "<ten_tap>",
+  "ghi_chu_cua_so": "cua_so: chuỗi có trong tiêu đề cửa sổ Studio của BẢN CHÉP place (máy chủ chụp đúng cửa sổ này). cong: cổng máy chủ. fps: khung/giây của phim. xoay: độ xoay ảnh chụp (90 = khung dọc 9:16 dựng bằng máy xoay).",
+  "cua_so": "<TEN_PLACE_CHEP>",
+  "cong": 8897,
+  "fps": 24,
+  "xoay": 90,
+  "ghi_chu_module": "module: mỗi ModuleScript nạp nóng. ten = tên trong place; cha = thư mục trong ReplicatedStorage; tep = nguồn trên đĩa (bản Studio đang chạy, ví dụ đầu ra bộ vá). Máy chủ so băm, chỉ nạp module đổi.",
+  "module": [
+    {"ten": "<X_DienData>", "cha": "<X_DIEN>", "tep": "<doanN>/b5/<X_DienData>.luau"},
+    {"ten": "<X_Dien>", "cha": "<X_DIEN>", "tep": "<doanN>/b5/<X_Dien>.luau"},
+    {"ten": "<X_DaoCu>", "cha": "<X_DIEN>", "tep": "<doanN>/b5/<X_DaoCu>.luau"},
+    {"ten": "<X_MayData>", "cha": "<X_MAY>", "tep": "<doanN>/b6/<X_MayData>.luau"},
+    {"ten": "<X_May>", "cha": "<X_MAY>", "tep": "<doanN>/b6/<X_May>.luau"}
+  ],
+  "ghi_chu_phu_thuoc": "phu_thuoc: {module: [module nó require]}. Module đổi thì nạp lại cả module phụ thuộc nó. Không được vòng (kiem_cfg báo).",
+  "phu_thuoc": {
+    "<X_Dien>": ["<X_DienData>"],
+    "<X_DaoCu>": ["<X_Dien>"],
+    "<X_May>": ["<X_MayData>", "<X_Dien>"]
+  },
+  "ghi_chu_lam_moi": "lam_moi: module ngoài danh sách nạp nóng nhưng require module nạp nóng (ví dụ Vfx) → clone lại sau mỗi lần nạp để require mới.",
+  "lam_moi": ["<X_PHIM>/<X_Vfx>"],
+  "ghi_chu_lam_moi_anh": "lam_moi_anh: module NHỚ TRẠNG THÁI lần đặt trước (S32: đạo cụ 'bỏ qua nếu như lần trước') → clone lại TRƯỚC MỖI ẢNH sau khi trả mốc. Tìm bằng PHÉP THỬ 2 THỨ TỰ (kiem_cfg in hướng dẫn). Thiếu thì ảnh tại t phụ thuộc ảnh trước (Rửa xe lệch 10–18 %).",
+  "lam_moi_anh": ["<X_DIEN>/<X_DaoCu>"],
+  "ghi_chu_dien_may_vfx": "Đường dẫn ReplicatedStorage của module giao diện chung (N4): dien.dat(t, thư mục diễn viên); may.may(t) → (CFrame, fov, shot) và may.datVat(t, cf, shot); vfx.dung() / vfx.dat(t) (tuỳ chọn).",
+  "dien": "<X_DIEN>/<X_Dien>",
+  "may": "<X_MAY>/<X_May>",
+  "vfx": "<X_PHIM>/<X_Vfx>",
+  "ghi_chu_dien_vien": "dien_vien: thư mục workspace chứa các model diễn viên (khoá mốc bỏ qua thư mục này).",
+  "dien_vien": "<X_DIEN_VIEN>",
+  "ghi_chu_an": "an: đường dẫn workspace tạm cất vào ServerStorage khi chụp (máy/mốc nháp của các bước trước).",
+  "an": ["<PHIM_B2>/MAY", "<PHIM_B2>/MOC"],
+  "ghi_chu_shot_data": "shot_data: tệp Luau danh sách shot mà Studio chạy ({[\"id\"]=…,[\"cau\"]=…,[\"t0\"]=…,[\"t1\"]=…}) — dùng để tính shot bẩn. dope_sheet: tệp dope Studio đọc; vong_nhanh báo ĐỎ khi vòng anim/toc_di hoặc module diễn đổi mà dope_sheet không được sinh lại (B7.901).",
+  "shot_data": "<doanN>/b6/<X_MayData>.luau",
+  "dope_sheet": "<doanN>/b6/dope_sheet.json",
+  "ghi_chu_sinh": "sinh: chuỗi lệnh chạy sau khi sửa nguồn, theo nhóm loại (may | anim [= anim, dong_tac, mat] | toc_di [= toc_di, cho_dung] | tach_shot). cwd = bản chép; {GOC} = gốc dự án, {CFG} = đường cfg, {PHIM} = bản chép. Chuỗi anim PHẢI có sinh_b6 --chi dope (dope sheet theo diễn mới).",
+  "sinh": {
+    "may": [["python", "-I", "-X", "utf8", "{GOC}/tools/v32/sinh_b6.py", "--phim", ".", "--cfg", "{CFG}"]],
+    "anim": [
+      ["python", "-I", "-X", "utf8", "{GOC}/tools/v32/sinh_dien.py", "--phim", ".", "--cfg", "{CFG}"],
+      ["python", "-I", "-X", "utf8", "{GOC}/tools/v32/sinh_b6.py", "--phim", ".", "--cfg", "{CFG}", "--chi", "dope"]
+    ],
+    "toc_di": [["python", "-I", "-X", "utf8", "{GOC}/tools/v32/sinh_dien.py", "--phim", ".", "--cfg", "{CFG}"]],
+    "tach_shot": [["python", "-I", "-X", "utf8", "{GOC}/tools/v32/sinh_b6.py", "--phim", ".", "--cfg", "{CFG}"]]
+  },
+  "ghi_chu_hoi_tu": "hoi_tu (chỉ loại toc_di/cho_dung): lặp chon_may ↔ sinh_b6 tới khi theo_doi đứng yên (tối đa toi_da lượt). dau_vao = tệp chon_may đọc: nếu sinh_b6 không đổi tệp nào trong đó thì dừng sau 1 lượt. chon_may_theo_shot: true → thêm --shot <shot từ --shot/--t> để chỉ tính lại shot bị đụng (shot khác giữ nguyên; shot xa mà vị trí phụ thuộc đoạn đi bị sửa thì phải ghi thêm vào --shot).",
+  "hoi_tu": {
+    "chon_may": ["python", "-I", "-X", "utf8", "{GOC}/tools/v32/chon_may.py", "--phim", ".", "--cfg", "{CFG}", "--im"],
+    "chon_may_theo_shot": true,
+    "sinh_b6": [["python", "-I", "-X", "utf8", "{GOC}/tools/v32/sinh_b6.py", "--phim", ".", "--cfg", "{CFG}"]],
+    "theo_doi": "<doanN>/b6/shot_data<N>.json",
+    "toi_da": 2,
+    "dau_vao": ["<doanN>/b5/<X_DienData>.luau", "<doanN>/b1/phan_canh.json", "<doanN>/b6/parts.json"]
+  },
+  "ghi_chu_va_goc": "va_goc: [[bản gốc bộ vá đọc, nguồn mới nhất]] — S33. Nếu tập có bộ vá chép-một-lần (gốc đóng băng), liệt kê từng cặp: vong_nhanh báo ĐỎ + thoát 1 khi nguồn vừa sinh lại mà khác gốc. LUẬT: bộ vá mới phải đọc thẳng nguồn mới nhất, không giữ gốc đóng băng; khi đó bỏ trống khoá này.",
+  "va_goc": [],
+  "ghi_chu_chep_them": "chep_them: tệp/thư mục (tính từ gốc tập) mà chep_tap không dò ra được (đường dẫn ghép động) → chép bắt buộc, không lọc ảnh/cỡ.",
+  "chep_them": [],
+  "ghi_chu_sinh_dien": "sinh_dien (tools/v32/sinh_dien.py): chạy bộ sinh gốc (goc) của tập cho đoạn thu_muc với các chỗ vá chuỗi 'sua' ({T_VAO}/{KET} tự đo từ phan_canh); dem_tay cho nhịp 'đệm' của vai phụ; va = tệp vá nối cảnh; ra/specs = tệp ra.",
+  "sinh_dien": {
+    "thu_muc": "<doanN>",
+    "doan_truoc": "<doanN-1>",
+    "goc": "b5/sinh_dien.py",
+    "tag": "dN",
+    "vai": ["<Ma_vai_1>", "<Ma_vai_2>"],
+    "sua": [["KET = 31.0", "KET = {KET}"], ["truoc = 0.0\nbat = {}", "truoc = {T_VAO}\nbat = {}"]],
+    "dem_tay": {"<Ma_vai_phu>": {"tay": {"P": ["dua", "bung"], "T": ["dua", "bung"]}, "mat": "<mô tả mặt>"}},
+    "va": "<doanN>/b5/va_dN.py",
+    "ra": "<doanN>/b5/<X_DienData>N.luau",
+    "specs": "<doanN>/b5/thu_vai_specsN.json"
+  },
+  "ghi_chu_chon_may": "chon_may (tools/v32/chon_may.py): mo_phong = thư mục doc_luau.py + mo_phong.py của tập; du_lieu = thư mục du_lieu.py (SHOT); hộp cấm xe/cua_mo/quay [x0,x1,z0,z1,y0,y1]; hop_cam = vùng đặt máy; shot = cấu hình riêng từng shot (thiếu thì lấy vai chính trong du_lieu.SHOT). diem: [\"vai_trai\"|\"hong_phai\"|\"pt_tay\", vai, bên].",
+  "chon_may": {
+    "mo_phong": "<doanN>/b5",
+    "du_lieu": "<doanN>/b1",
+    "ra": "<doanN>/b6/shot_data<N>.json",
+    "kiem": "<doanN>/b6/kiem_may_d<N>.json",
+    "bu": "<doanN>/b6/bu.json",
+    "parts": "<doanN>/b6/parts.json",
+    "ten_vai": {"<Tên vai>": "<Ma_vai>"},
+    "xe": [0, 0, 0, 0, 0, 0],
+    "cua_mo": [0, 0, 0, 0, 0, 0],
+    "quay": [0, 0, 0, 0, 0, 0],
+    "hop_cam": {"x": [-14, 16], "z": [-21, 6], "y": [1.0, 7.6]},
+    "cua_t": 0,
+    "shot": {"<id>": {"mains": ["<Tên vai>"], "mat": ["<Tên vai>"], "ideal": 42, "diem": [["pt_tay", "<Ma_vai>", "P"]], "dt": false, "nox": false}}
+  },
+  "ghi_chu_sinh_b6": "sinh_b6 (tools/v32/sinh_b6.py): ghép B6+B7 đoạn thu_muc sau doan_truoc. ten_vai, co (đổi cỡ), may_tay (máy chỉnh tay ghi đè solver), thay_shot, anh_sang_neo (dòng trong anh_sang.luau đoạn trước để chèn sau) + anh_sang_vai, ly_do_may, tieu_de_dope. KET/KET đoạn trước đo từ phan_canh.",
+  "sinh_b6": {
+    "thu_muc": "<doanN>",
+    "doan_truoc": "<doanN-1>",
+    "shot_data": "<doanN>/b6/shot_data<N>.json",
+    "ten_vai": {"<Tên vai>": "<Ma_vai>"},
+    "co": {"can_toan": "trung", "dac_ta": "can"},
+    "may_tay": {},
+    "thay_shot": [],
+    "anh_sang_neo": "\t[\"<id cuối đoạn trước>\"] = k(…),\n",
+    "anh_sang_vai": {"<Tên vai>": "k(\"<Ma_vai>\", 1.2, 1.2, 1.0, -0.3, true)"}
+  }
+}

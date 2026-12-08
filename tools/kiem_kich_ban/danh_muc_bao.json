@@ -1,0 +1,83 @@
+{
+ "mat_cam": [
+  "64",
+  "69",
+  "74"
+ ],
+ "dung_bo": [
+  "con",
+  "cai",
+  "mot",
+  "hai",
+  "ban",
+  "nha",
+  "tren",
+  "duoi",
+  "bang",
+  "cua",
+  "nho",
+  "lon",
+  "dai",
+  "thay",
+  "khong",
+  "cung",
+  "hinh"
+ ],
+ "gio_preset": {
+  "mờ sáng": [
+   "MỜ SÁNG SƯƠNG",
+   "SÁNG"
+  ],
+  "sáng": [
+   "SÁNG",
+   "MỜ SÁNG SƯƠNG",
+   "TRƯA",
+   "ÁNH VÀNG NHẠT"
+  ],
+  "trưa": [
+   "TRƯA",
+   "SÁNG"
+  ],
+  "chiều": [
+   "CHIỀU",
+   "CHIỀU VÀNG",
+   "NGÀY HỘI CHIỀU",
+   "HOÀNG HÔN",
+   "ÁNH VÀNG NHẠT"
+  ],
+  "16:00": [
+   "CHIỀU",
+   "CHIỀU VÀNG",
+   "NGÀY HỘI CHIỀU"
+  ],
+  "17:": [
+   "CHIỀU VÀNG",
+   "HOÀNG HÔN",
+   "NGÀY HỘI CHIỀU"
+  ],
+  "hoàng hôn": [
+   "HOÀNG HÔN",
+   "CHIỀU VÀNG"
+  ],
+  "ngày hội": [
+   "NGÀY HỘI",
+   "NGÀY HỘI CHIỀU",
+   "NGÀY HỘI SẦM",
+   "CHIỀU"
+  ],
+  "sầm": [
+   "NGÀY HỘI SẦM"
+  ],
+  "đêm": [
+   "ĐÊM",
+   "TỐI QUÁN"
+  ],
+  "tối": [
+   "ĐÊM",
+   "TỐI QUÁN"
+  ],
+  "sepia": [
+   "SEPIA 20 năm trước"
+  ]
+ }
+}
