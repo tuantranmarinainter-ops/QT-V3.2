@@ -60,6 +60,7 @@ def chep(ra):
             n += 1; tong += f.stat().st_size
     (ra / 'requirements.txt').write_text('pillow\nnumpy\nzstandard\npytest\n', encoding='utf8')
     (ra / '.gitignore').write_text('__pycache__/\n*.pyc\n.pytest_cache/\n', encoding='utf8')
+    (ra / '.gitattributes').write_text('* -text\n', encoding='utf8')  # giữ nguyên byte: bam.json băm file luật, đổi CRLF là lệch
     shutil.copy2(G / 'tools/v32/CAI_DAT_GOI.md', ra / 'CAI_DAT.md')
     # Bộ giữ lượt giu_luot là của V4.2 (kéo cả pipeline V4.2), gói V3.2 không mang: trong bản chép, có thì gọi, thiếu thì bỏ qua
     import re
